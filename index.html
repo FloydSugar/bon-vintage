@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BON VINTAGE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header__inner">
+      <div class="logo">
+        <div class="logo__main">BON VINTAGE</div>
+        <div class="logo__divider"></div>
+        <div class="logo__sub">ANTIQUE & VINTAGE STORE</div>
+      </div>
+      <nav class="nav">
+        <ul class="menu">
+          <li><a href="#">COLLECTION</a></li>
+          <li><a href="#">MORE ▼</a></li>
+          <li><a href="#">CONTACT</a></li>
+          <li><a href="#">MAILING LIST</a></li>
+        </ul>
+      </nav>
+      <div class="header__icons">
+        <a href="#" class="language">DE (€) ▼</a>
+        <a href="#" aria-label="Search">🔍</a>
+        <a href="#" aria-label="Profile">👤</a>
+        <a href="#" aria-label="Cart">🛒 <span class="cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO (одно изображение с анимацией) -->
+  <section class="hero hero--single">
+    <div class="hero__bg" style="background-image:url('assets/img/hero.jpg')"></div>
+  </section>
+
+  <!-- Горизонтальный скролл коллекций -->
+  <section class="collections-scroll">
+    <div class="collections-scroll__header">
+      <h2>DISCOVER COLLECTIONS</h2>
+    </div>
+    <div class="collections-scroll__container">
+      <div class="collections-scroll__track">
+        <div class="collection-item">
+          <div class="collection-item__image">
+            <img src="assets/img/IMG_6436.JPG" alt="New Arrivals">
+          </div>
+          <div class="collection-item__label">NEW ARRIVALS</div>
+        </div>
+        <div class="collection-item">
+          <div class="collection-item__image">
+            <img src="assets/img/IMG_6443.JPG" alt="Lighting">
+          </div>
+          <div class="collection-item__label">LIGHTING</div>
+        </div>
+        <div class="collection-item">
+          <div class="collection-item__image">
+            <img src="assets/img/IMG_6450.JPG" alt="Seating">
+          </div>
+          <div class="collection-item__label">SEATING</div>
+        </div>
+        <div class="collection-item">
+          <div class="collection-item__image">
+            <img src="assets/img/IMG_6444.JPG" alt="Tables">
+          </div>
+          <div class="collection-item__label">TABLES</div>
+        </div>
+        <div class="collection-item">
+          <div class="collection-item__image">
+            <img src="assets/img/IMG_6437.JPG" alt="Garden">
+          </div>
+          <div class="collection-item__label">GARDEN</div>
+        </div>
+        <div class="collection-item">
+          <div class="collection-item__image">
+            <img src="assets/img/IMG_6455.JPG" alt="Decor">
+          </div>
+          <div class="collection-item__label">DECOR</div>
+        </div>
+        <div class="collection-item collection-item--spacer"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Сетка изображений -->
+  <section class="image-grid">
+    <div class="image-grid__container">
+      <div class="image-grid__item image-grid__item--tall">
+        <img src="assets/img/IMG_6436.JPG" alt="Vintage Print">
+      </div>
+      <div class="image-grid__item image-grid__item--wide">
+        <img src="assets/img/IMG_6443.JPG" alt="Lighting">
+      </div>
+      <div class="image-grid__item image-grid__item--square">
+        <img src="assets/img/IMG_6450.JPG" alt="Seating">
+      </div>
+      <div class="image-grid__item image-grid__item--large">
+        <img src="assets/img/IMG_6444.JPG" alt="Furniture">
+      </div>
+      <div class="image-grid__item image-grid__item--medium">
+        <img src="assets/img/IMG_6437.JPG" alt="Interior">
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">&copy; 2025 Lampa Vintage. All rights reserved.</div>
+  </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script>
+
+    // Плавный скролл для коллекций
+    const scrollContainer = document.querySelector('.collections-scroll__container');
+    let isScrolling = false;
+    let startX;
+    let scrollLeft;
+
+    scrollContainer.addEventListener('mousedown', (e) => {
+      isScrolling = true;
+      startX = e.pageX - scrollContainer.offsetLeft;
+      scrollLeft = scrollContainer.scrollLeft;
+      scrollContainer.style.cursor = 'grabbing';
+    });
+
+    scrollContainer.addEventListener('mouseleave', () => {
+      isScrolling = false;
+      scrollContainer.style.cursor = 'grab';
+    });
+
+    scrollContainer.addEventListener('mouseup', () => {
+      isScrolling = false;
+      scrollContainer.style.cursor = 'grab';
+    });
+
+    scrollContainer.addEventListener('mousemove', (e) => {
+      if (!isScrolling) return;
+      e.preventDefault();
+      const x = e.pageX - scrollContainer.offsetLeft;
+      const walk = (x - startX) * 2;
+      scrollContainer.scrollLeft = scrollLeft - walk;
+    });
+
+    // Изменение хедера при скролле
+    const header = document.querySelector('.header');
+    
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 100) {
+        header.classList.add('header--scrolled');
+      } else {
+        header.classList.remove('header--scrolled');
+      }
+    });
+
+    // GSAP анимация для hero изображения
+    const heroBg = document.querySelector('.hero--single .hero__bg');
+    
+    gsap.to(heroBg, {
+      clipPath: "inset(0% 0% 0% 0%)",
+      duration: 20,
+      ease: "power2.inOut",
+      yoyo: true,
+      repeat: -1
+    });
+  </script>
+
+</body>
+</html>
